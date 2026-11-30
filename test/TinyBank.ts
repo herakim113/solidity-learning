@@ -25,7 +25,7 @@ describe("TinyBank", () => {
     ];
     tinyBankC = await hre.ethers.deployContract("TinyBank", [
       await myTokenC.getAddress(),
-      managers,
+      // managers,
     ]);
     await myTokenC.setManager(tinyBankC.getAddress());
   });
@@ -76,7 +76,7 @@ describe("TinyBank", () => {
       await tinyBankC.connect(signers[1]).confirm();
 
       await expect(tinyBankC.setRewardPerBlock(amount)).to.be.revertedWith(
-        "Not all confirmed yet",
+        "Not all managers confirmed yet",
       );
     });
     it("should allow setRewardPerBlock all managers confirmed", async () => {
