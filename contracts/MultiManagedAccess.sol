@@ -51,7 +51,7 @@ abstract contract MultiManagedAccess {
             }
         }
         require(ismanager, "You are not a manager");
-        require(allConfirmed(), "Not all confirmed yet");
+        require(allConfirmed(), "Not all managers confirmed yet");
         reset();
         _;
     }
@@ -65,6 +65,6 @@ abstract contract MultiManagedAccess {
                 break;
             }
         }
-        require(found, "You are not a manager");
+        require(found, "You are not a manager to manage this contract");
     }
 }
